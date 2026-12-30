@@ -9,6 +9,7 @@ Plug 'mattn/emmet-vim'
 Plug 'rust-lang/rust.vim'
 Plug 'Property404/a.vim'
 Plug 'tpope/vim-surround'
+Plug 'wsdjeg/vim-fetch'
 if has('nvim')
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 endif
@@ -63,6 +64,10 @@ command Wqa wqa
 command WQ wq
 command Wq wq
 command W w
+command Cq cq
+command CQ cq
+command Bd bd
+command BD bd
 command Q q
 command Qa qa
 command QA qa
