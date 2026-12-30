@@ -6,6 +6,11 @@ source ~/.vimrc
 " Enable COC in nvim by default
 let g:coc_start_at_startup = v:true
 
+" Disable COC if we're editing build.rs because it's annoying AF
+if expand('%:t') ==# 'build.rs'
+  let g:coc_start_at_startup = v:false
+endif
+
 " Always show the signcolumn, otherwise it would shift the text each time
 " diagnostics appear/become resolved
 set signcolumn=yes

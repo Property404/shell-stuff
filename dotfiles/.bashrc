@@ -71,6 +71,26 @@ function maybelax() {
     fi
 }
 
+# Like maybelax, but interprets numbers after a colon as line numbers
+function maybelax2() {
+    # Split each argument containing ':' into multiple arguments and add a '+' before the second
+    local args=()
+    for arg in "$@"; do
+        if echo "$arg" | grep -q ':[0-9]'; then
+            IFS=':' read -ra parts <<< "$arg"
+            args+=("${parts[0]}")
+            for part in "${parts[@]:1}"; do
+                args+=("+${part}")
+            done
+        else
+            args+=("$arg")
+        fi
+    done
+
+
+    maybelax "${args[@]}"
+}
+
 # Less dangerous `rm`
 if command -v trash-put > /dev/null; then
     alias rm='maybelax trash-put'
@@ -89,7 +109,7 @@ fi
 export VISUAL="${EDITOR}"
 export SYSTEMD_EDITOR="${EDITOR}"
 alias vimdiff="maybelax ${EDITOR} -d"
-alias vim="maybelax ${EDITOR}"
+alias vim="maybelax2 ${EDITOR}"
 # Because vim terminals
 alias :e="${EDITOR}"
 alias :q='exit'

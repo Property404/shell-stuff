@@ -1,3 +1,4 @@
 {
-    "rust-analyzer.diagnostics.disabled": ["unlinked-file", "inactive-code"]
+    "rust-analyzer.diagnostics.disabled": ["unlinked-file", "inactive-code"],
+    "notification.disabledProgressSources": ["*"]
 }
